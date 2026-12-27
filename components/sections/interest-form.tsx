@@ -9,6 +9,7 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { availability } from "@/data/site";
 import { SITE } from "@/lib/seo";
+import { trackUmamiEvent } from "@/lib/umami-track";
 
 export function InterestForm() {
   const [status, setStatus] = React.useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -35,6 +36,7 @@ export function InterestForm() {
         body: JSON.stringify(payload),
       });
       if (res.ok) {
+        trackUmamiEvent("lead_submitted", { form: "intresse" });
         setStatus("sent");
         return;
       }

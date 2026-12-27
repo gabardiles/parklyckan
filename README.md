@@ -35,7 +35,7 @@ Allt redigerbart innehåll ligger i `data/site.ts`:
 - [ ] Lägg till Neon och sätt env-variablerna för formuläret och admin i Vercel (se nedan)
 - [ ] Verifiera faktiskt antal sålda/kvarvarande lägenheter
 - [ ] Egna bildfiler istället för hotlinks
-- [ ] GTM/analytics om det ska behållas
+- [x] Polar Umami (cookiefri) — sätt `UMAMI_WEBSITE_ID` i Vercel
 - [ ] Undersidor: Våra lägenheter, Webbkamera, Personuppgiftspolicy
 
 ## Intresseformuläret och admin
@@ -72,6 +72,8 @@ Skräp), anteckningar, sök, CSV-export för Excel, skicka om mejl och radera
 | `RESEND_API_KEY` | För mejl | API-nyckel från Resend. |
 | `INTEREST_FORM_FROM` | För mejl | Avsändare på en domän verifierad i Resend, t.ex. `Parklyckan <no-reply@polarweb.se>`. |
 | `INTEREST_NOTIFICATION_TO` | Nej | Ersätter mottagarna (kommaseparerad). Använd lokalt och i preview. |
+| `UMAMI_WEBSITE_ID` | Nej | Webbplats-id i Polar Umami. Utan värdet laddas ingen statistik. `NEXT_PUBLIC_UMAMI_WEBSITE_ID` accepteras också. |
+| `UMAMI_URL` | Nej | Umami-origin. Standard: `https://polar-umami.vercel.app`. |
 
 Se `.env.example`. Lokalt räcker en lokal Postgres:
 `createdb parklyckan` och `DATABASE_URL=postgres://<user>@localhost:5432/parklyckan`.

@@ -49,6 +49,12 @@ const sections: { heading: string; body: string[] }[] = [
       "Dina uppgifter delas endast mellan mäklaren, Brf Parklyckan och byggherren för att hantera din intresseanmälan. Intresseanmälan skickas via e‑post till mäklaren med en kopia till föreningens kontaktperson. Vi säljer aldrig dina personuppgifter vidare till tredje part.",
     ],
   },
+  {
+    heading: "Besöksstatistik",
+    body: [
+      "Webbplatsen använder Umami för anonym, cookiefri besöksstatistik. Umami sätter inga cookies och samlar inte in uppgifter som identifierar dig som person. Statistiken omfattar sidvisningar samt klick på telefon- och e-postlänkar och skickade intresseanmälningar. Om värmekartor är aktiverade i Umami kan klick och scrollning registreras anonymt.",
+    ],
+  },
 ];
 
 export default function PrivacyPolicyPage() {
