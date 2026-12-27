@@ -24,7 +24,7 @@ function firstNonEmpty(...values: Array<string | undefined>): string {
   return "";
 }
 
-/** Returns null when the website id is unset, so the layout can skip the tags. */
+/** Null when the website id is unset or on a Vercel preview, so the layout can skip the tags. */
 export function getUmamiConfig(
   env: Record<string, string | undefined> = process.env,
 ): UmamiConfig | null {
@@ -32,7 +32,7 @@ export function getUmamiConfig(
     env.UMAMI_WEBSITE_ID,
     env.NEXT_PUBLIC_UMAMI_WEBSITE_ID,
   );
-  if (!websiteId) return null;
+  if (!websiteId || env.VERCEL_ENV === "preview") return null;
 
   const origin = (
     firstNonEmpty(env.UMAMI_URL, env.NEXT_PUBLIC_UMAMI_URL) || DEFAULT_UMAMI_URL

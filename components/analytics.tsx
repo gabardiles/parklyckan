@@ -1,32 +1,20 @@
-import Script from "next/script";
 import { getUmamiConfig } from "@/lib/umami";
+import { AnalyticsScripts } from "@/components/analytics-scripts";
 import { ContactClickTracker } from "@/components/contact-click-tracker";
 
 /**
- * Polar Umami tags. Renders nothing when UMAMI_WEBSITE_ID is unset.
+ * Polar Umami tags. Renders nothing when UMAMI_WEBSITE_ID is unset, on Vercel
+ * previews (branch builds must not count as visits) or under /admin.
  * Recorder is the heatmap helper used on other Polar sites: inert until
  * heatmaps are enabled for the website in Umami; session replay stays off.
  */
 export function Analytics() {
   const umami = getUmamiConfig();
+  if (!umami) return null;
 
   return (
     <>
-      {umami ? (
-        <>
-          <Script
-            src={umami.scriptSrc}
-            data-website-id={umami.websiteId}
-            data-performance="true"
-            strategy="afterInteractive"
-          />
-          <Script
-            src={umami.recorderSrc}
-            data-website-id={umami.websiteId}
-            strategy="afterInteractive"
-          />
-        </>
-      ) : null}
+      <AnalyticsScripts umami={umami} />
       <ContactClickTracker />
     </>
   );

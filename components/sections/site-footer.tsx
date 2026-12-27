@@ -92,12 +92,6 @@ export function SiteFooter() {
       <div className="border-t border-primary-foreground/10">
         <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-primary-foreground/50 sm:px-6">
           © {new Date().getFullYear()} Parklyckan | Nyproduktion Båstad
-          {" · "}
-          <Link href="/personuppgiftspolicy" className="hover:underline">
-            Personuppgiftspolicy
-          </Link>
-          {" · "}
-          Anonym cookiefri besöksstatistik (Umami)
         </p>
       </div>
     </footer>
