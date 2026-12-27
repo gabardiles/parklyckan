@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SITE, siteUrl } from "@/lib/seo";
+import { Analytics } from "@/components/analytics";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import "./globals.css";
 
@@ -80,6 +81,7 @@ export default function RootLayout({
         </noscript>
         {children}
         <ScrollReveal />
+        <Analytics />
       </body>
     </html>
   );

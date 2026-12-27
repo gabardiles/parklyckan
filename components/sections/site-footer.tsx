@@ -81,6 +81,11 @@ export function SiteFooter() {
                 Notar Båstad
               </Link>
             </li>
+            <li>
+              <Link href="/personuppgiftspolicy" className="hover:underline">
+                Personuppgiftspolicy
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
